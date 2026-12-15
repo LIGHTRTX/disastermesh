@@ -1,0 +1,218 @@
+{
+ "generated": "2026-12-15T08:55:44",
+ "python": "3.12.3",
+ "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+ "machine": "x86_64",
+ "git_commit": "fatal: Needed a single revision",
+ "stages": [
+  {
+   "stage": "repository + configuration validation",
+   "status": "PASS",
+   "seconds": 0.2,
+   "command": "python scripts/validate_repository.py",
+   "tail": [
+    "repository OK"
+   ]
+  },
+  {
+   "stage": "unit",
+   "status": "PASS",
+   "seconds": 0.7,
+   "passed": 64,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0,
+   "skipped_reasons": [],
+   "tail": [
+    "................................................................         [100%]"
+   ]
+  },
+  {
+   "stage": "integration",
+   "status": "PASS",
+   "seconds": 0.3,
+   "passed": 6,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0,
+   "skipped_reasons": [],
+   "tail": [
+    "......                                                                   [100%]"
+   ]
+  },
+  {
+   "stage": "protocol + cross-language (Python vectors, C harness, firmware host test)",
+   "status": "PASS",
+   "seconds": 1.1,
+   "passed": 5,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0,
+   "skipped_reasons": [],
+   "tail": [
+    ".....                                                                    [100%]"
+   ]
+  },
+  {
+   "stage": "simulation scenarios S01-S20 (SIMULATED)",
+   "status": "PASS",
+   "seconds": 4.4,
+   "passed": 21,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0,
+   "skipped_reasons": [],
+   "tail": [
+    ".....................                                                    [100%]"
+   ]
+  },
+  {
+   "stage": "regression",
+   "status": "PASS",
+   "seconds": 0.4,
+   "passed": 10,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0,
+   "skipped_reasons": [],
+   "tail": [
+    "..........                                                               [100%]"
+   ]
+  },
+  {
+   "stage": "end-to-end (deploy folders copied and run standalone)",
+   "status": "PASS",
+   "seconds": 9.8,
+   "passed": 3,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0,
+   "skipped_reasons": [],
+   "tail": [
+    "...                                                                      [100%]"
+   ]
+  },
+  {
+   "stage": "Raspberry Pi folder tests",
+   "status": "PASS",
+   "seconds": 0.2,
+   "passed": 10,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0,
+   "skipped_reasons": [],
+   "tail": [
+    "..........                                                               [100%]"
+   ]
+  },
+  {
+   "stage": "laptop folder tests",
+   "status": "PASS",
+   "seconds": 0.6,
+   "passed": 10,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0,
+   "skipped_reasons": [],
+   "tail": [
+    "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html"
+   ]
+  },
+  {
+   "stage": "Arduino folder host tests",
+   "status": "PASS",
+   "seconds": 0.2,
+   "passed": 1,
+   "failed": 0,
+   "skipped": 0,
+   "errors": 0,
+   "skipped_reasons": [],
+   "tail": [
+    ".                                                                        [100%]"
+   ]
+  },
+  {
+   "stage": "static analysis (ruff)",
+   "status": "PASS",
+   "seconds": 0.0,
+   "command": ".venv/bin/ruff check .",
+   "tail": [
+    "All checks passed!"
+   ]
+  },
+  {
+   "stage": "deployment contract + script syntax",
+   "status": "PASS",
+   "seconds": 1.0,
+   "command": "python tools/deployment_validator/validate_deploy.py",
+   "tail": [
+    "deployment contract OK"
+   ]
+  },
+  {
+   "stage": "firmware build: esp32_cam (esp32cam_aithinker)",
+   "status": "PASS",
+   "seconds": 2.3,
+   "command": ".venv/bin/pio run -e esp32cam_aithinker",
+   "tail": [
+    "HARDWARE: ESP32 240MHz, 320KB RAM, 4MB Flash",
+    "DEBUG: Current (cmsis-dap) External (cmsis-dap, esp-bridge, esp-prog, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)",
+    "PACKAGES: ",
+    " - framework-arduinoespressif32 @ 3.20017.241212+sha.dcc1105b ",
+    " - tool-esptoolpy @ 1.40501.0 (4.5.1) ",
+    " - toolchain-xtensa-esp32 @ 8.4.0+2021r2-patch5",
+    "LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf",
+    "LDF Modes: Finder ~ chain, Compatibility ~ soft",
+    "Found 35 compatible libraries",
+    "Scanning dependencies...",
+    "Dependency Graph",
+    "|-- NimBLE-Arduino @ 1.4.3",
+    "|-- mve_ble",
+    "Building in release mode",
+    "Retrieving maximum program size .pio/build/esp32cam_aithinker/firmware.elf",
+    "Checking size .pio/build/esp32cam_aithinker/firmware.elf",
+    "Advanced Memory Usage is available via \"PlatformIO Home > Project Inspect\"",
+    "RAM:   [==        ]  16.5% (used 54136 bytes from 327680 bytes)",
+    "Flash: [==        ]  24.0% (used 754257 bytes from 3145728 bytes)",
+    "========================= [SUCCESS] Took 1.37 seconds =========================",
+    "",
+    "Environment         Status    Duration",
+    "------------------  --------  ------------",
+    "esp32cam_aithinker  SUCCESS   00:00:01.371",
+    "========================= 1 succeeded in 00:00:01.371 ========================="
+   ]
+  },
+  {
+   "stage": "firmware build: arduino_uno (uno)",
+   "status": "PASS",
+   "seconds": 1.4,
+   "command": ".venv/bin/pio run -e uno",
+   "tail": [
+    "Processing uno (platform: atmelavr@5.0.0; board: uno; framework: arduino)",
+    "--------------------------------------------------------------------------------",
+    "Verbose mode can be enabled via `-v, --verbose` option",
+    "CONFIGURATION: https://docs.platformio.org/page/boards/atmelavr/uno.html",
+    "PLATFORM: Atmel AVR (5.0.0) > Arduino Uno",
+    "HARDWARE: ATMEGA328P 16MHz, 2KB RAM, 31.50KB Flash",
+    "DEBUG: Current (avr-stub) External (avr-stub, simavr)",
+    "PACKAGES: ",
+    " - framework-arduino-avr @ 5.2.0 ",
+    " - toolchain-atmelavr @ 1.70300.191015 (7.3.0)",
+    "LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf",
+    "LDF Modes: Finder ~ chain, Compatibility ~ soft",
+    "Found 6 compatible libraries",
+    "Scanning dependencies...",
+    "Dependency Graph",
+    "|-- dm_telemetry",
+    "|-- Wire @ 1.0",
+    "Building in release mode",
+    "Checking size .pio/build/uno/firmware.elf",
+    "Advanced Memory Usage is available via \"PlatformIO Home > Project Inspect\"",
+    "RAM:   [===       ]  33.9% (used 695 bytes from 2048 bytes)",
+    "Flash: [===       ]  25.6% (used 8266 bytes from 32256 bytes)",
+    "========================= [SUCCESS] Took 0.26 seconds ========================="
+   ]
+  }
+ ],
+ "hardware_tests": "NOT RUN (no physical hardware attached to this test run)"
+}

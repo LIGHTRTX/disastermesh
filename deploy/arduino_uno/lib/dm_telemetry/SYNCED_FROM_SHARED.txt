@@ -1,0 +1,2 @@
+Files here are copies of shared/c/ made by scripts/sync_shared.py.
+Edit the canonical source, then re-run the script. Tests fail if these copies drift.

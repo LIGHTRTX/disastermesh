@@ -1,0 +1,38 @@
+# DisasterMesh Raspberry Pi gateway configuration (MVE-BLE/1).
+# Copy to config.yaml (./configure.sh does this) and edit. Relative paths are relative to this folder.
+node:
+  gateway_node_id: 32        # 1..254, identifies the gateway in logs
+  session_id: 0              # 0 = random per start
+  telemetry_node_id: 48      # node id used for forwarded Arduino/MPU6050 telemetry
+
+ble:
+  adapter_upstream: hci0     # central role, connects to ESP32-CAM
+  adapter_downstream: hci0   # peripheral role, laptop connects here. Use hci1 if diagnose.sh shows
+                             # the built-in controller cannot hold both roles at once.
+  camera_address: ""         # optional: pin a specific camera MAC (AA:BB:CC:DD:EE:FF)
+  camera_name_prefix: DMESH-CAM
+  gateway_name: DMESH-GW-01  # applied as adapter alias by configure.sh
+  scan_timeout_s: 10
+  reconnect_backoff_s: [1, 2, 5, 10]
+  downstream_packet_interval_ms: 8   # pacing of notifications to the laptop (no BLE flow control)
+  assumed_downstream_mtu: 185        # used until the laptop reports its MTU (HELLO)
+
+serial:
+  enabled: true
+  port: auto                 # or /dev/ttyACM0
+  baud: 115200               # must match deploy/arduino_uno firmware
+
+store:
+  path: state/gateway.sqlite # store-and-forward buffer, survives restarts
+  max_items: 256
+  max_bytes: 8388608
+  ttl_s: {low: 60, normal: 300, high: 900, critical: 3600}
+  max_telemetry_items: 64
+
+logging:
+  dir: logs
+  level: INFO
+
+health:
+  file: state/health.json
+  interval_s: 2

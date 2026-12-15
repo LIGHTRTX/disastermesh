@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+*.egg-info/
+
+# PlatformIO / firmware build output
+.pio/
+deploy/esp32_cam/firmware/include/dm_config_generated.h
+deploy/esp32_cam/firmware/include/board_custom.h
+
+# Local device configuration (templates are *.example.*)
+deploy/raspberry_pi/config.yaml
+deploy/laptop_windows/config.yaml
+deploy/esp32_cam/config.json
+.env
+
+# Runtime state, logs, received data, audit images
+state/
+logs/
+data/
+deploy/*/state/
+deploy/*/logs/
+deploy/*/data/
+*.pid
+*.sqlite
+*.sqlite3
+*.db
+
+# Model weights and datasets (never committed: size + licence)
+*.pt
+*.pth
+*.onnx
+*.engine
+*.safetensors
+*.gguf
+deploy/laptop_windows/models/*
+!deploy/laptop_windows/models/README.md
+research/datasets/*
+!research/datasets/README.md
+research/results/physical_*.json.tmp
+
+# Release artefacts
+dist/
+build/
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

@@ -1,0 +1,4 @@
+# OPTIONAL GPU detector stack. Not installed by default. install.ps1 -Gpu installs it only after
+# nvidia-smi reports a working driver. The CUDA wheel index is chosen by install.ps1 (cu124 wheels
+# support RTX 40-series / Ada GPUs with recent drivers). YOLO weights are NOT shipped: see models/README.md.
+ultralytics>=8.2,<9

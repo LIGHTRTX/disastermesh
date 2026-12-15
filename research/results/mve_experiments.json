@@ -1,0 +1,354 @@
+{
+ "dataset": "SYNTHETIC (procedurally generated, not camera data)",
+ "frames": 12,
+ "resolution": "320x240",
+ "sim_rate_bytes_per_s": 10000.0,
+ "classification": "SOFTWARE EXPERIMENT (codec only)",
+ "environment": "Python 3.12.3 numpy 2.5.5 on Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39 (CPU)",
+ "generated_at": "2026-12-15T08:38:08",
+ "peak_python_memory_mib": 76.1,
+ "gpu_usage": "none - all codecs run on CPU (numpy)",
+ "not_computed": [
+  "LPIPS (requires PyTorch + LPIPS weights)",
+  "human-detection recall / false-negative rate (requires a labelled human dataset)",
+  "physical BLE throughput (requires hardware; see TEST_REPORT.md)"
+ ],
+ "detector_agreement_note": "fraction of HOG detections on the original that are re-found (IoU>=0.5) on the reconstruction; on SYNTHETIC data the 'people' are crude shapes, so this only indicates whether compression changes detector output",
+ "experiments": {
+  "E1": {
+   "title": "JPEG baseline",
+   "results": {
+    "jpeg_q40": {
+     "bytes": 4103.1667,
+     "bpp": 0.4274,
+     "compression_ratio": 56.1559,
+     "psnr_db": 32.9575,
+     "ssim": 0.9211,
+     "encode_ms": 3.565,
+     "decode_ms": 0.4398,
+     "sim_tx_s": 0.4103,
+     "detector_agreement": 0.875
+    },
+    "jpeg_q20": {
+     "bytes": 6399.3333,
+     "bpp": 0.6666,
+     "compression_ratio": 36.0073,
+     "psnr_db": 33.6279,
+     "ssim": 0.9306,
+     "encode_ms": 0.3873,
+     "decode_ms": 0.465,
+     "sim_tx_s": 0.6399,
+     "detector_agreement": 0.875
+    },
+    "jpeg_q12": {
+     "bytes": 9534.1667,
+     "bpp": 0.9931,
+     "compression_ratio": 24.167,
+     "psnr_db": 33.934,
+     "ssim": 0.9392,
+     "encode_ms": 0.4091,
+     "decode_ms": 0.4818,
+     "sim_tx_s": 0.9534,
+     "detector_agreement": 0.9167
+    },
+    "jpeg_q6": {
+     "bytes": 16379.5833,
+     "bpp": 1.7062,
+     "compression_ratio": 14.0666,
+     "psnr_db": 34.2221,
+     "ssim": 0.9529,
+     "encode_ms": 0.4376,
+     "decode_ms": 0.5019,
+     "sim_tx_s": 1.638,
+     "detector_agreement": 0.9167
+    }
+   },
+   "wall_s": 1.86
+  },
+  "E2": {
+   "title": "Six-MSB representation",
+   "results": {
+    "6msb_zerofill": {
+     "bytes": 172816.0,
+     "bpp": 18.0017,
+     "compression_ratio": 1.3332,
+     "psnr_db": 42.7162,
+     "ssim": 0.9947,
+     "encode_ms": 1.5226,
+     "decode_ms": 4.1013,
+     "sim_tx_s": 17.2816,
+     "detector_agreement": 1.0
+    },
+    "6msb_zerofill_deflate": {
+     "bytes": 160628.0,
+     "bpp": 16.7321,
+     "compression_ratio": 1.4344,
+     "psnr_db": 42.7162,
+     "ssim": 0.9947,
+     "encode_ms": 5.1456,
+     "decode_ms": 4.5244,
+     "sim_tx_s": 16.0628,
+     "detector_agreement": 1.0
+    },
+    "6msb_midfill": {
+     "bytes": 172816.0,
+     "bpp": 18.0017,
+     "compression_ratio": 1.3332,
+     "psnr_db": 46.3301,
+     "ssim": 0.9948,
+     "encode_ms": 1.5261,
+     "decode_ms": 4.0586,
+     "sim_tx_s": 17.2816,
+     "detector_agreement": 1.0
+    },
+    "6msb_midfill_deflate": {
+     "bytes": 160628.0,
+     "bpp": 16.7321,
+     "compression_ratio": 1.4344,
+     "psnr_db": 46.3301,
+     "ssim": 0.9948,
+     "encode_ms": 5.2519,
+     "decode_ms": 4.5038,
+     "sim_tx_s": 16.0628,
+     "detector_agreement": 1.0
+    }
+   },
+   "wall_s": 1.57
+  },
+  "E3": {
+   "title": "Four-MSB representation",
+   "results": {
+    "4msb_zerofill": {
+     "bytes": 115216.0,
+     "bpp": 12.0017,
+     "compression_ratio": 1.9997,
+     "psnr_db": 29.2916,
+     "ssim": 0.9188,
+     "encode_ms": 1.3548,
+     "decode_ms": 4.3179,
+     "sim_tx_s": 11.5216,
+     "detector_agreement": 1.0
+    },
+    "4msb_zerofill_deflate": {
+     "bytes": 58718.75,
+     "bpp": 6.1165,
+     "compression_ratio": 3.9238,
+     "psnr_db": 29.2916,
+     "ssim": 0.9188,
+     "encode_ms": 4.0282,
+     "decode_ms": 4.2633,
+     "sim_tx_s": 5.8719,
+     "detector_agreement": 1.0
+    },
+    "4msb_midfill": {
+     "bytes": 115216.0,
+     "bpp": 12.0017,
+     "compression_ratio": 1.9997,
+     "psnr_db": 34.861,
+     "ssim": 0.922,
+     "encode_ms": 1.4189,
+     "decode_ms": 4.1819,
+     "sim_tx_s": 11.5216,
+     "detector_agreement": 1.0
+    },
+    "4msb_midfill_deflate": {
+     "bytes": 58718.75,
+     "bpp": 6.1165,
+     "compression_ratio": 3.9238,
+     "psnr_db": 34.861,
+     "ssim": 0.922,
+     "encode_ms": 4.0826,
+     "decode_ms": 4.326,
+     "sim_tx_s": 5.8719,
+     "detector_agreement": 1.0
+    }
+   },
+   "wall_s": 1.56
+  },
+  "E4": {
+   "title": "MSB base followed by delayed LSB refinement",
+   "results": {
+    "base4_then_lsb4": {
+     "bytes": 58718.75,
+     "bpp": 6.1165,
+     "compression_ratio": 3.9238,
+     "psnr_db": 34.861,
+     "ssim": 0.922,
+     "encode_ms": 4.166,
+     "decode_ms": 0.0,
+     "sim_tx_s": 5.8719,
+     "detector_agreement": 1.0,
+     "refine_bytes": 112692.6667,
+     "total_bytes": 171411.4167,
+     "time_to_first_image_s": 5.8719,
+     "time_to_exact_image_s": 17.1411,
+     "total_vs_raw": 0.744,
+     "exact_reconstruction_all_frames": true,
+     "note": "psnr/ssim refer to the base-only (mid-fill) image; after refinement the image is bit-exact"
+    },
+    "base6_then_lsb2": {
+     "bytes": 160628.0,
+     "bpp": 16.7321,
+     "compression_ratio": 1.4344,
+     "psnr_db": 46.3301,
+     "ssim": 0.9948,
+     "encode_ms": 5.2349,
+     "decode_ms": 0.0,
+     "sim_tx_s": 16.0628,
+     "detector_agreement": 1.0,
+     "refine_bytes": 56555.5833,
+     "total_bytes": 217183.5833,
+     "time_to_first_image_s": 16.0628,
+     "time_to_exact_image_s": 21.7184,
+     "total_vs_raw": 0.9426,
+     "exact_reconstruction_all_frames": true,
+     "note": "psnr/ssim refer to the base-only (mid-fill) image; after refinement the image is bit-exact"
+    }
+   },
+   "wall_s": 1.08
+  },
+  "E5": {
+   "title": "Learned multiplicative (linear PCA) latent encoding",
+   "results": {
+    "training": {
+     "frames": 6,
+     "fit_ms": 86.55431799979851,
+     "block": 8,
+     "input_dims": 192,
+     "model_file_bytes_float32": 49920,
+     "note": "basis must be pre-shared with the decoder; it is not transmitted per frame"
+    },
+    "latent_k24": {
+     "bytes": 21579.3333,
+     "bpp": 2.2478,
+     "compression_ratio": 10.6771,
+     "psnr_db": 35.8565,
+     "ssim": 0.9344,
+     "encode_ms": 1.8709,
+     "decode_ms": 0.7228,
+     "sim_tx_s": 2.1579,
+     "detector_agreement": 0.8333
+    },
+    "latent_k32": {
+     "bytes": 28224.0,
+     "bpp": 2.94,
+     "compression_ratio": 8.1635,
+     "psnr_db": 36.2815,
+     "ssim": 0.9396,
+     "encode_ms": 3.8679,
+     "decode_ms": 3.2808,
+     "sim_tx_s": 2.8224,
+     "detector_agreement": 0.5833
+    },
+    "latent_k48": {
+     "bytes": 42789.5,
+     "bpp": 4.4572,
+     "compression_ratio": 5.3846,
+     "psnr_db": 36.9091,
+     "ssim": 0.9481,
+     "encode_ms": 7.2834,
+     "decode_ms": 4.4088,
+     "sim_tx_s": 4.279,
+     "detector_agreement": 0.6667
+    }
+   },
+   "wall_s": 1.32
+  },
+  "E6": {
+   "title": "Temporal prediction + residual coding",
+   "results": {
+    "temporal_q2_gop10": {
+     "bytes": 139362.6667,
+     "bpp": 14.5169,
+     "compression_ratio": 1.67,
+     "psnr_db": 51.0536,
+     "ssim": 0.9981,
+     "encode_ms": 169.5334,
+     "decode_ms": 2.4907,
+     "sim_tx_s": 13.9363,
+     "detector_agreement": 0.7917,
+     "mean_keyframe_bytes": 173446.5,
+     "mean_delta_bytes": 132545.9,
+     "psnr_first_vs_last_gop_db": [
+      51.05528665150308,
+      51.05306952471054
+     ],
+     "drift_check": "closed-loop; decoder recon == encoder recon"
+    },
+    "temporal_q4_gop10": {
+     "bytes": 107533.75,
+     "bpp": 11.2014,
+     "compression_ratio": 2.1706,
+     "psnr_db": 46.3301,
+     "ssim": 0.994,
+     "encode_ms": 263.7996,
+     "decode_ms": 2.389,
+     "sim_tx_s": 10.7534,
+     "detector_agreement": 0.8333,
+     "mean_keyframe_bytes": 137738.5,
+     "mean_delta_bytes": 101492.8,
+     "psnr_first_vs_last_gop_db": [
+      46.3372783260337,
+      46.34052235592797
+     ],
+     "drift_check": "closed-loop; decoder recon == encoder recon"
+    },
+    "temporal_q8_gop10": {
+     "bytes": 74082.5,
+     "bpp": 7.7169,
+     "compression_ratio": 3.151,
+     "psnr_db": 40.6446,
+     "ssim": 0.9778,
+     "encode_ms": 326.4349,
+     "decode_ms": 2.1647,
+     "sim_tx_s": 7.4082,
+     "detector_agreement": 0.8333,
+     "mean_keyframe_bytes": 94977.5,
+     "mean_delta_bytes": 69903.5,
+     "psnr_first_vs_last_gop_db": [
+      40.64431773076439,
+      40.64002938802546
+     ],
+     "drift_check": "closed-loop; decoder recon == encoder recon"
+    }
+   },
+   "wall_s": 10.1
+  },
+  "E7": {
+   "title": "Combined progressive MVE (latent + residual)",
+   "results": {
+    "latent24_plus_residual_q4": {
+     "bytes": 91764.0,
+     "bpp": 9.5587,
+     "compression_ratio": 2.5108,
+     "psnr_db": 46.4216,
+     "ssim": 0.9938,
+     "encode_ms": 149.0355,
+     "decode_ms": 0.8571,
+     "sim_tx_s": 9.1764,
+     "detector_agreement": 0.3333,
+     "coarse_bytes": 21579.3333,
+     "coarse_psnr_db": 35.8565,
+     "coarse_sim_tx_s": 2.1579,
+     "status": "EXPERIMENTAL composition; not yet a wire content type"
+    },
+    "latent24_plus_residual_q8": {
+     "bytes": 61279.5,
+     "bpp": 6.3833,
+     "compression_ratio": 3.7599,
+     "psnr_db": 40.8528,
+     "ssim": 0.9775,
+     "encode_ms": 240.7812,
+     "decode_ms": 0.7685,
+     "sim_tx_s": 6.1279,
+     "detector_agreement": 0.5,
+     "coarse_bytes": 21579.3333,
+     "coarse_psnr_db": 35.8565,
+     "coarse_sim_tx_s": 2.1579,
+     "status": "EXPERIMENTAL composition; not yet a wire content type"
+    }
+   },
+   "wall_s": 2.71
+  }
+ }
+}

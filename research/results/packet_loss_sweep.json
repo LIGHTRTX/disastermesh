@@ -1,0 +1,187 @@
+{
+ "classification": "SIMULATED",
+ "content": "JPEG q12 320x240 synthetic, 0.5 fps",
+ "generated_at": "2026-12-15T08:38:32",
+ "results": [
+  {
+   "loss": 0.0,
+   "link_bytes_per_s": 5000,
+   "frames_captured": 15,
+   "frames_delivered": 15,
+   "frame_delivery_ratio": 1.0,
+   "packet_delivery_ratio_cam_link": 1.0,
+   "camera_retransmissions": 0,
+   "camera_dropped": {
+    "dropped_overflow": 0,
+    "dropped_expired": 0,
+    "dropped_retries": 0
+   },
+   "capture_skips_backpressure": 0,
+   "latency_s_median": 5.549999952316284,
+   "latency_s_p95": 6.6763999462127686,
+   "goodput_bytes_per_s": 2864.84
+  },
+  {
+   "loss": 0.05,
+   "link_bytes_per_s": 5000,
+   "frames_captured": 15,
+   "frames_delivered": 15,
+   "frame_delivery_ratio": 1.0,
+   "packet_delivery_ratio_cam_link": 0.9382716049382716,
+   "camera_retransmissions": 161,
+   "camera_dropped": {
+    "dropped_overflow": 0,
+    "dropped_expired": 0,
+    "dropped_retries": 0
+   },
+   "capture_skips_backpressure": 0,
+   "latency_s_median": 8.881999969482422,
+   "latency_s_p95": 11.488799905776977,
+   "goodput_bytes_per_s": 2864.84
+  },
+  {
+   "loss": 0.1,
+   "link_bytes_per_s": 5000,
+   "frames_captured": 15,
+   "frames_delivered": 15,
+   "frame_delivery_ratio": 1.0,
+   "packet_delivery_ratio_cam_link": 0.8959899749373433,
+   "camera_retransmissions": 263,
+   "camera_dropped": {
+    "dropped_overflow": 0,
+    "dropped_expired": 0,
+    "dropped_retries": 0
+   },
+   "capture_skips_backpressure": 0,
+   "latency_s_median": 11.573999881744385,
+   "latency_s_p95": 18.158799910545348,
+   "goodput_bytes_per_s": 2864.84
+  },
+  {
+   "loss": 0.2,
+   "link_bytes_per_s": 5000,
+   "frames_captured": 15,
+   "frames_delivered": 13,
+   "frame_delivery_ratio": 0.8666666666666667,
+   "packet_delivery_ratio_cam_link": 0.7893145161290323,
+   "camera_retransmissions": 428,
+   "camera_dropped": {
+    "dropped_overflow": 0,
+    "dropped_expired": 0,
+    "dropped_retries": 0
+   },
+   "capture_skips_backpressure": 0,
+   "latency_s_median": 14.588000059127808,
+   "latency_s_p95": 20.70840001106262,
+   "goodput_bytes_per_s": 2481.2
+  },
+  {
+   "loss": 0.3,
+   "link_bytes_per_s": 5000,
+   "frames_captured": 15,
+   "frames_delivered": 4,
+   "frame_delivery_ratio": 0.26666666666666666,
+   "packet_delivery_ratio_cam_link": 0.6919291338582677,
+   "camera_retransmissions": 616,
+   "camera_dropped": {
+    "dropped_overflow": 0,
+    "dropped_expired": 2,
+    "dropped_retries": 1
+   },
+   "capture_skips_backpressure": 0,
+   "latency_s_median": 35.75999999046326,
+   "latency_s_p95": 41.236200070381166,
+   "goodput_bytes_per_s": 763.22
+  },
+  {
+   "loss": 0.0,
+   "link_bytes_per_s": 20000,
+   "frames_captured": 15,
+   "frames_delivered": 15,
+   "frame_delivery_ratio": 1.0,
+   "packet_delivery_ratio_cam_link": 1.0,
+   "camera_retransmissions": 0,
+   "camera_dropped": {
+    "dropped_overflow": 0,
+    "dropped_expired": 0,
+    "dropped_retries": 0
+   },
+   "capture_skips_backpressure": 0,
+   "latency_s_median": 1.2400000095367432,
+   "latency_s_p95": 1.247999906539917,
+   "goodput_bytes_per_s": 2864.84
+  },
+  {
+   "loss": 0.05,
+   "link_bytes_per_s": 20000,
+   "frames_captured": 15,
+   "frames_delivered": 15,
+   "frame_delivery_ratio": 1.0,
+   "packet_delivery_ratio_cam_link": 0.9360795454545454,
+   "camera_retransmissions": 46,
+   "camera_dropped": {
+    "dropped_overflow": 0,
+    "dropped_expired": 0,
+    "dropped_retries": 0
+   },
+   "capture_skips_backpressure": 0,
+   "latency_s_median": 1.9059998989105225,
+   "latency_s_p95": 2.4828000783920285,
+   "goodput_bytes_per_s": 2864.84
+  },
+  {
+   "loss": 0.1,
+   "link_bytes_per_s": 20000,
+   "frames_captured": 15,
+   "frames_delivered": 15,
+   "frame_delivery_ratio": 1.0,
+   "packet_delivery_ratio_cam_link": 0.8917456021650879,
+   "camera_retransmissions": 81,
+   "camera_dropped": {
+    "dropped_overflow": 0,
+    "dropped_expired": 0,
+    "dropped_retries": 0
+   },
+   "capture_skips_backpressure": 0,
+   "latency_s_median": 2.430000066757202,
+   "latency_s_p95": 2.659599947929382,
+   "goodput_bytes_per_s": 2864.84
+  },
+  {
+   "loss": 0.2,
+   "link_bytes_per_s": 20000,
+   "frames_captured": 15,
+   "frames_delivered": 15,
+   "frame_delivery_ratio": 1.0,
+   "packet_delivery_ratio_cam_link": 0.781433607520564,
+   "camera_retransmissions": 193,
+   "camera_dropped": {
+    "dropped_overflow": 0,
+    "dropped_expired": 0,
+    "dropped_retries": 0
+   },
+   "capture_skips_backpressure": 0,
+   "latency_s_median": 3.2860000133514404,
+   "latency_s_p95": 3.768800020217895,
+   "goodput_bytes_per_s": 2864.84
+  },
+  {
+   "loss": 0.3,
+   "link_bytes_per_s": 20000,
+   "frames_captured": 15,
+   "frames_delivered": 12,
+   "frame_delivery_ratio": 0.8,
+   "packet_delivery_ratio_cam_link": 0.6978021978021978,
+   "camera_retransmissions": 798,
+   "camera_dropped": {
+    "dropped_overflow": 0,
+    "dropped_expired": 0,
+    "dropped_retries": 3
+   },
+   "capture_skips_backpressure": 0,
+   "latency_s_median": 10.146000027656555,
+   "latency_s_p95": 25.47000002861022,
+   "goodput_bytes_per_s": 2292.6
+  }
+ ]
+}

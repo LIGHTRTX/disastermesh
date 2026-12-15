@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DisasterMesh - Rescue Coordination Dashboard</title>
+<style>
+  :root { --bg:#0f1216; --panel:#171c22; --line:#2a323c; --text:#e6e9ee; --muted:#8b96a5;
+          --ok:#3fb27f; --warn:#e0a526; --bad:#e0524a; --info:#4a90d9; --ai:#b46be0; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--text); }
+  header { display:flex; align-items:center; gap:14px; padding:10px 16px; border-bottom:1px solid var(--line); }
+  header h1 { font-size:16px; margin:0; font-weight:600; }
+  .badge { padding:2px 8px; border-radius:10px; font-size:12px; font-weight:600; border:1px solid currentColor; }
+  .ok{color:var(--ok)} .warn{color:var(--warn)} .bad{color:var(--bad)} .info{color:var(--info)} .ai{color:var(--ai)} .muted{color:var(--muted)}
+  main { display:grid; grid-template-columns: repeat(4, 1fr); gap:12px; padding:12px 16px; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:10px 12px; min-width:0; }
+  .panel h2 { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:0 0 8px; font-weight:600; }
+  .span2{grid-column:span 2} .span4{grid-column:span 4}
+  dl { display:grid; grid-template-columns:auto 1fr; gap:2px 10px; margin:0; }
+  dt { color:var(--muted); } dd { margin:0; font-variant-numeric:tabular-nums; text-align:right; }
+  table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+  th,td { text-align:left; padding:4px 6px; border-bottom:1px solid var(--line); white-space:nowrap; }
+  th { color:var(--muted); font-weight:500; font-size:12px; }
+  tbody tr { cursor:pointer; } tbody tr:hover, tr.sel { background:#202833; }
+  .scroll { max-height:380px; overflow:auto; }
+  #viewer { position:relative; display:inline-block; max-width:100%; }
+  #viewer img { display:block; max-width:100%; image-rendering:pixelated; border:1px solid var(--line); }
+  #viewer canvas { position:absolute; left:0; top:0; pointer-events:none; }
+  .prov { display:inline-block; margin:6px 0; }
+  .notice { font-size:12px; color:var(--muted); margin-top:6px; }
+  button { background:#24303d; color:var(--text); border:1px solid var(--line); border-radius:4px; padding:5px 10px; cursor:pointer; }
+  button:disabled { opacity:.5; cursor:default; }
+  pre { white-space:pre-wrap; margin:0; font-size:12px; }
+  #events div { font-size:12px; border-bottom:1px solid var(--line); padding:2px 0; font-family:ui-monospace,Consolas,monospace; }
+  @media (max-width:1100px){ main{grid-template-columns:1fr 1fr} .span4{grid-column:span 2} }
+</style>
+</head>
+<body>
+<header>
+  <h1>DisasterMesh</h1>
+  <span id="mode" class="badge muted">-</span>
+  <span id="linkb" class="badge muted">link -</span>
+  <span class="muted" id="clock"></span>
+  <span style="flex:1"></span>
+  <span class="muted">Human operators make all rescue decisions. AI output is advisory.</span>
+</header>
+<main>
+  <section class="panel"><h2>Device connectivity</h2><dl id="link"></dl></section>
+  <section class="panel"><h2>Transmission / packets</h2><dl id="pkts"></dl></section>
+  <section class="panel"><h2>Gateway buffer &amp; health</h2><dl id="gw"></dl></section>
+  <section class="panel"><h2>AI components</h2><dl id="ai"></dl></section>
+
+  <section class="panel span2"><h2>Incoming frames</h2>
+    <div class="scroll"><table><thead><tr><th>Frame</th><th>Node</th><th>Type</th><th>Provenance</th><th>Status</th><th>Bytes</th><th>Latency</th><th>Persons</th></tr></thead>
+    <tbody id="frames"></tbody></table></div>
+  </section>
+  <section class="panel span2"><h2>Selected frame</h2>
+    <div id="sel" class="muted">Select a frame.</div>
+    <div id="viewer"><img id="img" alt=""><canvas id="ov"></canvas></div>
+    <div id="dets"></div>
+    <div style="margin-top:8px"><button id="qbtn" disabled>Ask Qwen for an observation</button></div>
+    <pre id="qout"></pre>
+  </section>
+
+  <section class="panel span2"><h2>Sensor telemetry (MPU6050 via Arduino) - motion/orientation only, not location</h2>
+    <div class="scroll" style="max-height:220px"><table><thead><tr><th>Seq</th><th>ms</th><th>accel g (x,y,z)</th><th>gyro &deg;/s (x,y,z)</th><th>Temp &deg;C</th><th>Status</th></tr></thead>
+    <tbody id="tel"></tbody></table></div>
+  </section>
+  <section class="panel span2"><h2>Logs &amp; errors</h2><div id="events" class="scroll" style="max-height:220px"></div></section>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const PROV = {
+  ORIGINAL_RECEIVED: ["ok", "ORIGINAL - exact data received from camera"],
+  DETERMINISTIC_PARTIAL: ["warn", "PARTIAL - deterministic estimate from incomplete data"],
+  DETERMINISTIC_RECONSTRUCTION: ["info", "RECONSTRUCTION - deterministic lossy decode, not original"],
+  AI_ESTIMATED: ["ai", "AI-ESTIMATED - not evidence"],
+};
+let selected = null, lastState = null;
+
+function el(tag, text, cls) { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; }
+function dl(id, rows) { const d = $(id); d.replaceChildren(); for (const [k, v, c] of rows) { d.append(el("dt", k)); d.append(el("dd", v === null || v === undefined ? "-" : String(v), c)); } }
+function fmt(n, d=0) { return (typeof n === "number") ? n.toFixed(d) : "-"; }
+
+function render(s) {
+  lastState = s;
+  $("mode").textContent = s.mode === "SIMULATED" ? "SIMULATED DATA" : "LIVE BLE";
+  $("mode").className = "badge " + (s.mode === "SIMULATED" ? "warn" : "ok");
+  $("linkb").textContent = s.link.connected ? "gateway connected" : "gateway disconnected";
+  $("linkb").className = "badge " + (s.link.connected ? "ok" : "bad");
+  $("clock").textContent = new Date(s.time * 1000).toLocaleTimeString();
+  const last = s.link.last_rx ? (s.time - s.link.last_rx).toFixed(1) + " s ago" : "never";
+  dl("link", [["Gateway", s.link.address], ["MTU", s.link.mtu], ["Connects / drops", `${s.link.connects ?? 0} / ${s.link.disconnects ?? 0}`],
+              ["Last packet", last], ["Rx throughput", fmt(s.measured_rx_bytes_per_s) + " B/s"], ["Throughput source", s.throughput_classification]]);
+  const p = s.packet_stats;
+  dl("pkts", [["Packets received", p.received], ["Invalid rejected", p.invalid, p.invalid ? "warn" : ""], ["Duplicates", p.duplicates],
+              ["Sequence gaps", p.seq_gaps], ["Est. packet loss", (p.estimated_loss_ratio * 100).toFixed(2) + " %"],
+              ["NACKs sent", p.nacks_sent], ["Incomplete expired", p.expired_incomplete, p.expired_incomplete ? "warn" : ""],
+              ["Units decoded", s.receiver.stats.units], ["Keyframe requests", s.receiver.stats.keyframe_requests]]);
+  const g = s.gateway_status || {};
+  dl("gw", [["Camera link (at Pi)", g.up === undefined ? "unknown" : (g.up ? "up" : "DOWN"), g.up === false ? "bad" : ""],
+            ["Buffered at Pi", g.buffered], ["Pi invalid packets", g.invalid], ["Status source", g.classification || (g.read_at ? "BLE status read" : "not read yet")],
+            ["Receiver partials", s.receiver.reassembly.partials], ["Frames held", s.receiver.frames]]);
+  const q = s.qwen || {};
+  dl("ai", [["Detector", s.detector.backend], ["Score", s.detector.score_kind], ["Qwen", q.available ? q.model : "unavailable", q.available ? "ok" : "muted"],
+            ["Qwen vision", q.available ? (q.vision ? "yes" : "text only") : "-"], ["Qwen note", q.reason]]);
+  $("qbtn").disabled = !(q.available && selected);
+
+  const tb = $("frames"); tb.replaceChildren();
+  for (const f of s.frames) {
+    const tr = el("tr"); if (f.id === selected) tr.className = "sel";
+    const [cls] = PROV[f.provenance] || ["muted"];
+    const n = f.detections ? (f.detections.detections || []).length : "...";
+    for (const [v, c] of [[f.frame_id], [f.node_id], [f.content_type], [f.provenance, cls], [f.status, f.status === "complete" ? "" : "warn"],
+                          [f.bytes], [fmt(f.latency_s * 1000) + " ms"], [n]]) tr.append(el("td", String(v), c));
+    tr.onclick = () => { selected = f.id; $("qout").textContent = ""; showFrame(f, true); render(lastState); };
+    tb.append(tr);
+  }
+  if (selected) { const f = s.frames.find(x => x.id === selected); if (f) showFrame(f, false); }
+
+  const tt = $("tel"); tt.replaceChildren();
+  for (const t of s.telemetry.slice().reverse().slice(0, 15)) {
+    const tr = el("tr");
+    for (const v of [t.seq, t.sensor_ms, t.accel_g.map(x => x.toFixed(3)).join(", "), t.gyro_dps.map(x => x.toFixed(2)).join(", "), t.temp_c.toFixed(1), t.status === 0 ? "OK" : "0x" + t.status.toString(16)])
+      tr.append(el("td", String(v)));
+    tt.append(tr);
+  }
+  const ev = $("events"); ev.replaceChildren();
+  for (const e of s.events.slice().reverse().slice(0, 60)) {
+    const { t, event, ...rest } = e;
+    ev.append(el("div", `${new Date(t * 1000).toLocaleTimeString()}  ${event}  ${JSON.stringify(rest)}`, /invalid|error|fail|missing|expired/.test(event) ? "warn" : ""));
+  }
+}
+
+let shownKey = null;
+function showFrame(f, force) {
+  const [cls, label] = PROV[f.provenance] || ["muted", f.provenance];
+  const sel = $("sel"); sel.replaceChildren();
+  sel.append(el("div", `Frame ${f.frame_id} - node ${f.node_id} - ${f.content_type} - ${f.width}x${f.height} - ${f.bytes} B`));
+  sel.append(el("span", label, "badge prov " + cls));
+  for (const n of f.notes || []) sel.append(el("div", n, "notice"));
+  const key = f.id + f.provenance;
+  if (force || key !== shownKey) { shownKey = key; $("img").src = `/api/frames/${f.id}/image?t=${Date.now()}`; }
+  const d = $("dets"); d.replaceChildren();
+  const det = f.detections;
+  if (!det) { d.append(el("div", "detection pending...", "notice")); drawBoxes([]); return; }
+  if (det.error) d.append(el("div", "detector error: " + det.error, "bad"));
+  d.append(el("div", `${det.detector ? det.detector.backend : "?"} - ${det.inference_ms ?? "-"} ms - ${det.statement || ""}`, "notice"));
+  for (const b of det.detections || []) d.append(el("div", `person  score ${b.confidence} (${b.score_kind})  box [${b.box.map(v => v.toFixed(0)).join(", ")}]`));
+  drawBoxes(det.detections || [], f.width, f.height);
+}
+function drawBoxes(dets, w, h) {
+  const img = $("img"), cv = $("ov");
+  const draw = () => {
+    cv.width = img.clientWidth; cv.height = img.clientHeight;
+    const c = cv.getContext("2d"); c.clearRect(0, 0, cv.width, cv.height);
+    if (!w) return;
+    const sx = cv.width / w, sy = cv.height / h;
+    c.strokeStyle = "#e0a526"; c.lineWidth = 2; c.font = "12px sans-serif"; c.fillStyle = "#e0a526";
+    for (const b of dets) { const [x1, y1, x2, y2] = b.box; c.strokeRect(x1 * sx, y1 * sy, (x2 - x1) * sx, (y2 - y1) * sy); c.fillText(String(b.confidence), x1 * sx + 2, y1 * sy + 12); }
+  };
+  if (img.complete) draw(); img.onload = draw;
+}
+$("qbtn").onclick = async () => {
+  $("qout").textContent = "asking local model...";
+  try {
+    const r = await fetch(`/api/frames/${selected}/qwen`, { method: "POST" });
+    const j = await r.json();
+    if (!j.available) { $("qout").textContent = "Qwen unavailable: " + (j.reason || j.detail); return; }
+    $("qout").textContent = j.accepted ? `${j.label}\n\n${j.text}` :
+      `${j.label}\n\nOUTPUT WITHHELD by guardrail: ${j.violations.join("; ")}`;
+  } catch (e) { $("qout").textContent = "request failed: " + e; }
+};
+async function poll() {
+  try { const r = await fetch("/api/state"); if (r.ok) render(await r.json()); else $("linkb").textContent = "API error " + r.status; }
+  catch (e) { $("linkb").textContent = "dashboard backend unreachable"; $("linkb").className = "badge bad"; }
+  setTimeout(poll, 1000);
+}
+poll();
+</script>
+</body>
+</html>

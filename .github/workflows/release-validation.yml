@@ -1,0 +1,21 @@
+name: release-validation
+on:
+  push: {tags: ["v*"]}
+  workflow_dispatch: {}
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python -m pip install -r requirements-dev.txt platformio
+      - name: full validation + packages + firmware
+        run: python scripts/build_release.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: disastermesh-release
+          path: |
+            dist/
+            TEST_REPORT.md
+            research/results/test_run.json

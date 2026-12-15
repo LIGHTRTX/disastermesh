@@ -1,0 +1,90 @@
+{
+  "$comment": "CANONICAL SOURCE OF TRUTH for MVE-BLE/1 constants. Edit here, then run: python tools/protocol_validator/gen_constants.py. CI fails if generated files drift.",
+  "protocol_name": "MVE-BLE",
+  "protocol_version": 1,
+  "magic": 215,
+  "endianness": "little",
+  "ble": {
+    "service_uuid": "d15a0001-7e57-4b1e-9a3d-6d76652d626c",
+    "data_char_uuid": "d15a0002-7e57-4b1e-9a3d-6d76652d626c",
+    "control_char_uuid": "d15a0003-7e57-4b1e-9a3d-6d76652d626c",
+    "status_char_uuid": "d15a0004-7e57-4b1e-9a3d-6d76652d626c",
+    "camera_name_prefix": "DMESH-CAM",
+    "gateway_name_prefix": "DMESH-GW",
+    "preferred_mtu": 247,
+    "min_mtu": 64,
+    "att_overhead": 3
+  },
+  "packet": {
+    "header_size": 22,
+    "trailer_size": 2,
+    "max_payload": 485,
+    "flags": {
+      "priority_mask": 3,
+      "keyframe": 4,
+      "retransmission": 8,
+      "ack_requested": 16
+    }
+  },
+  "packet_types": {
+    "DATA": 1,
+    "ACK": 2,
+    "NACK": 3,
+    "TELEMETRY": 4,
+    "STATUS": 5,
+    "KEYFRAME_REQUEST": 6,
+    "CONTROL": 7
+  },
+  "priority": {
+    "LOW": 0,
+    "NORMAL": 1,
+    "HIGH": 2,
+    "CRITICAL": 3
+  },
+  "unit": {
+    "header_size": 16,
+    "max_size": 262144,
+    "flags": {
+      "deflate": 1,
+      "keyframe": 2
+    }
+  },
+  "content_types": {
+    "JPEG": 1,
+    "BITPLANE_BASE": 2,
+    "BITPLANE_REFINE": 3,
+    "MVE_LATENT": 4,
+    "TEMPORAL_KEY": 5,
+    "TEMPORAL_DELTA": 6,
+    "RAW_GRAY8": 7
+  },
+  "layers": {
+    "FULL": 0,
+    "BASE": 0,
+    "REFINE_1": 1
+  },
+  "telemetry": {
+    "record_size": 24,
+    "sources": {
+      "MPU6050_ARDUINO": 1
+    },
+    "status_bits": {
+      "OK": 0,
+      "SENSOR_NOT_FOUND": 1,
+      "I2C_ERROR": 2,
+      "NOT_CALIBRATED": 4,
+      "SATURATED": 8
+    }
+  },
+  "control_ops": {
+    "SET_JPEG_QUALITY": 1,
+    "SET_FRAME_INTERVAL_MS": 2,
+    "SET_MODE": 3,
+    "HELLO_MTU": 4
+  },
+  "camera_modes": {
+    "JPEG": 0,
+    "BITPLANE": 1
+  },
+  "nack_max_entries": 64
+}

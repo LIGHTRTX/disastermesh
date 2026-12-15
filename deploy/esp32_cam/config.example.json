@@ -1,0 +1,15 @@
+{
+  "$comment": "Copy to config.json (install.sh does this). build.sh turns it into firmware/include/dm_config_generated.h.",
+  "board_profile": "AI_THINKER",
+  "node_id": 16,
+  "device_name": "DMESH-CAM-10",
+  "frame_size": "QVGA",
+  "jpeg_quality": 12,
+  "jpeg_quality_worst": 40,
+  "frame_interval_ms": 1000,
+  "mode": "JPEG",
+  "base_bits": 4,
+  "tx_max_objects": 8,
+  "tx_max_bytes": 1572864,
+  "upload_port": ""
+}

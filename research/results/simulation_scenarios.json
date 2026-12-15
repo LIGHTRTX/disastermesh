@@ -1,0 +1,2011 @@
+{
+ "classification": "SIMULATED",
+ "generated_at": "2026-12-15T08:55:44+0000",
+ "python": "3.12.3",
+ "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+ "passed": 20,
+ "total": 20,
+ "results": [
+  {
+   "id": "S01",
+   "title": "A JPEG frame is transmitted successfully",
+   "classification": "SIMULATED",
+   "passed": true,
+   "checks": [
+    {
+     "check": "frames delivered",
+     "passed": true,
+     "info": 4
+    },
+    {
+     "check": "delivered bytes identical to camera output",
+     "passed": true,
+     "info": 0
+    },
+    {
+     "check": "labelled ORIGINAL_RECEIVED",
+     "passed": true,
+     "info": null
+    },
+    {
+     "check": "camera received hop ACKs",
+     "passed": true,
+     "info": 5
+    }
+   ],
+   "details": {
+    "sim_time_s": 5.0,
+    "classification": "SIMULATED",
+    "links": {
+     "cam->gw": {
+      "sent": 219,
+      "lost": 0,
+      "dup": 0,
+      "delivered": 219,
+      "bytes": 52793,
+      "dropped_down": 0
+     },
+     "gw->cam": {
+      "sent": 5,
+      "lost": 0,
+      "dup": 0,
+      "delivered": 5,
+      "bytes": 120,
+      "dropped_down": 0
+     },
+     "gw->lap": {
+      "sent": 203,
+      "lost": 0,
+      "dup": 0,
+      "delivered": 201,
+      "bytes": 49025,
+      "dropped_down": 0
+     },
+     "lap->gw": {
+      "sent": 4,
+      "lost": 0,
+      "dup": 0,
+      "delivered": 4,
+      "bytes": 96,
+      "dropped_down": 0
+     }
+    },
+    "camera": {
+     "captured": 5,
+     "dropped_captures": 0,
+     "sender": {
+      "sent_packets": 219,
+      "sent_bytes": 52793,
+      "retransmitted": 0,
+      "acked": 5,
+      "dropped_overflow": 0,
+      "dropped_expired": 0,
+      "dropped_retries": 0,
+      "rejected_new": 0
+     }
+    },
+    "gateway": {
+     "upstream_connected": true,
+     "downstream_connected": true,
+     "downstream_payload": 220,
+     "store": {
+      "items": 1,
+      "bytes": 9544,
+      "by_priority": {
+       "2": 1
+      },
+      "capacity_items": 256,
+      "capacity_bytes": 8388608,
+      "stored": 5,
+      "evicted": 0,
+      "rejected": 0,
+      "expired": 0,
+      "removed": 4,
+      "restored": 0
+     },
+     "reassembly": {
+      "fragments": 219,
+      "duplicates": 0,
+      "completed": 5,
+      "expired": 0,
+      "rejected": 0,
+      "evicted": 0,
+      "nacks": 0,
+      "partials": 0
+     },
+     "downstream_sender": {
+      "sent_packets": 203,
+      "sent_bytes": 49025,
+      "retransmitted": 0,
+      "acked": 4,
+      "dropped_overflow": 0,
+      "dropped_expired": 0,
+      "dropped_retries": 0,
+      "rejected_new": 0
+     },
+     "upstream_seq_gaps": 0,
+     "rx_packets": 219,
+     "rx_invalid": 0,
+     "rx_duplicate_seq": 0,
+     "units_stored": 5,
+     "units_rejected": 0,
+     "units_forwarded_acked": 4,
+     "telemetry_in": 0,
+     "invalid_reasons": {}
+    },
+    "receiver": {
+     "stats": {
+      "rx_packets": 201,
+      "rx_bytes": 48537,
+      "invalid": 0,
+      "dup_seq": 0,
+      "units": 4,
+      "unit_errors": 0,
+      "refine_rejected": 0,
+      "keyframe_requests": 0,
+      "telemetry": 0,
+      "invalid_reasons": {}
+     },
+     "reassembly": {
+      "fragments": 201,
+      "duplicates": 0,
+      "completed": 4,
+      "expired": 0,
+      "rejected": 0,
+      "evicted": 0,
+      "nacks": 0,
+      "partials": 1
+     },
+     "seq_gaps": 0,
+     "frames": 4,
+     "temporal": {
+      "keyframes": 0,
+      "deltas": 0,
+      "reference_errors": 0
+     }
+    }
+   },
+   "wall_time_s": 0.146
+  },
+  {
+   "id": "S02",
+   "title": "A JPEG is fragmented into BLE-compatible packets",
+   "classification": "SIMULATED",
+   "passed": true,
+   "checks": [
+    {
+     "check": "mtu 64: fragment count",
+     "passed": true,
+     "info": 257
+    },
+    {
+     "check": "mtu 64: every packet fits one ATT notification",
+     "passed": true,
+     "info": 61
+    },
+    {
+     "check": "mtu 64: reassembled bytes identical",
+     "passed": true,
+     "info": null
+    },
+    {
+     "check": "mtu 185: fragment count",
+     "passed": true,
+     "info": 60
+    },
+    {
+     "check": "mtu 185: every packet fits one ATT notification",
+     "passed": true,
+     "info": 182
+    },
+    {
+     "check": "mtu 185: reassembled bytes identical",
+     "passed": true,
+     "info": null
+    },
+    {
+     "check": "mtu 247: fragment count",
+     "passed": true,
+     "info": 44
+    },
+    {
+     "check": "mtu 247: every packet fits one ATT notification",
+     "passed": true,
+     "info": 244
+    },
+    {
+     "check": "mtu 247: reassembled bytes identical",
+     "passed": true,
+     "info": null
+    },
+    {
+     "check": "mtu 512: fragment count",
+     "passed": true,
+     "info": 20
+    },
+    {
+     "check": "mtu 512: every packet fits one ATT notification",
+     "passed": true,
+     "info": 509
+    },
+    {
+     "check": "mtu 512: reassembled bytes identical",
+     "passed": true,
+     "info": null
+    }
+   ],
+   "details": {
+    "unit_bytes": 9473
+   },
+   "wall_time_s": 0.047
+  },
+  {
+   "id": "S03",
+   "title": "Packets arrive out of order",
+   "classification": "SIMULATED",
+   "passed": true,
+   "checks": [
+    {
+     "check": "frames delivered despite reordering",
+     "passed": true,
+     "info": 7
+    },
+    {
+     "check": "no corrupted frames",
+     "passed": true,
+     "info": 0
+    }
+   ],
+   "details": {
+    "sim_time_s": 8.0,
+    "classification": "SIMULATED",
+    "links": {
+     "cam->gw": {
+      "sent": 351,
+      "lost": 0,
+      "dup": 0,
+      "delivered": 351,
+      "bytes": 84649,
+      "dropped_down": 0
+     },
+     "gw->cam": {
+      "sent": 8,
+      "lost": 0,
+      "dup": 0,
+      "delivered": 8,
+      "bytes": 192,
+      "dropped_down": 0
+     },
+     "gw->lap": {
+      "sent": 332,
+      "lost": 0,
+      "dup": 0,
+      "delivered": 328,
+      "bytes": 80097,
+      "dropped_down": 0
+     },
+     "lap->gw": {
+      "sent": 7,
+      "lost": 0,
+      "dup": 0,
+      "delivered": 7,
+      "bytes": 168,
+      "dropped_down": 0
+     }
+    },
+    "camera": {
+     "captured": 8,
+     "dropped_captures": 0,
+     "sender": {
+      "sent_packets": 351,
+      "sent_bytes": 84649,
+      "retransmitted": 0,
+      "acked": 8,
+      "dropped_overflow": 0,
+      "dropped_expired": 0,
+      "dropped_retries": 0,
+      "rejected_new": 0
+     }
+    },
+    "gateway": {
+     "upstream_connected": true,
+     "downstream_connected": true,
+     "downstream_payload": 220,
+     "store": {
+      "items": 1,
+      "bytes": 9596,
+      "by_priority": {
+       "2": 1
+      },
+      "capacity_items": 256,
+      "capacity_bytes": 8388608,
+      "stored": 8,
+      "evicted": 0,
+      "rejected": 0,
+      "expired": 0,
+      "removed": 7,
+      "restored": 0
+     },
+     "reassembly": {
+      "fragments": 351,
+      "duplicates": 0,
+      "completed": 8,
+      "expired": 0,
+      "rejected": 0,
+      "evicted": 0,
+      "nacks": 0,
+      "partials": 0
+     },
+     "downstream_sender": {
+      "sent_packets": 332,
+      "sent_bytes": 80097,
+      "retransmitted": 0,
+      "acked": 7,
+      "dropped_overflow": 0,
+      "dropped_expired": 0,
+      "dropped_retries": 0,
+      "rejected_new": 0
+     },
+     "upstream_seq_gaps": 132,
+     "rx_packets": 351,
+     "rx_invalid": 0,
+     "rx_duplicate_seq": 0,
+     "units_stored": 8,
+     "units_rejected": 0,
+     "units_forwarded_acked": 7,
+     "telemetry_in": 0,
+     "invalid_reasons": {}
+    },
+    "receiver": {
+     "stats": {
+      "rx_packets": 328,
+      "rx_bytes": 79121,
+      "invalid": 0,
+      "dup_seq": 0,
+      "units": 7,
+      "unit_errors": 0,
+      "refine_rejected": 0,
+      "keyframe_requests": 0,
+      "telemetry": 0,
+      "invalid_reasons": {}
+     },
+     "reassembly": {
+      "fragments": 328,
+      "duplicates": 0,
+      "completed": 7,
+      "expired": 0,
+      "rejected": 0,
+      "evicted": 0,
+      "nacks": 0,
+      "partials": 1
+     },
+     "seq_gaps": 95,
+     "frames": 7,
+     "temporal": {
+      "keyframes": 0,
+      "deltas": 0,
+      "reference_errors": 0
+     }
+    }
+   },
+   "wall_time_s": 0.211
+  },
+  {
+   "id": "S04",
+   "title": "Packets are lost",
+   "classification": "SIMULATED",
+   "passed": true,
+   "checks": [
+    {
+     "check": "losses occurred",
+     "passed": true,
+     "info": 46
+    },
+    {
+     "check": "NACK/retransmission used",
+     "passed": true,
+     "info": 47
+    },
+    {
+     "check": "frames recovered",
+     "passed": true,
+     "info": [
+      9,
+      10
+     ]
+    },
+    {
+     "check": "no corrupted frames",
+     "passed": true,
+     "info": 0
+    }
+   ],
+   "details": {
+    "sim_time_s": 20.0,
+    "classification": "SIMULATED",
+    "links": {
+     "cam->gw": {
+      "sent": 485,
+      "lost": 46,
+      "dup": 0,
+      "delivered": 439,
+      "bytes": 117062,
+      "dropped_down": 0
+     },
+     "gw->cam": {
+      "sent": 26,
+      "lost": 2,
+      "dup": 0,
+      "delivered": 24,
+      "bytes": 724,
+      "dropped_down": 0
+     },
+     "gw->lap": {
+      "sent": 482,
+      "lost": 50,
+      "dup": 0,
+      "delivered": 432,
+      "bytes": 116038,
+      "dropped_down": 0
+     },
+     "lap->gw": {
+      "sent": 23,
+      "lost": 2,
+      "dup": 0,
+      "delivered": 21,
+      "bytes": 634,
+      "dropped_down": 0
+     }
+    },
+    "camera": {
+     "captured": 10,
+     "dropped_captures": 0,
+     "sender": {
+      "sent_packets": 485,
+      "sent_bytes": 117062,
+      "retransmitted": 47,
+      "acked": 10,
+      "dropped_overflow": 0,
+      "dropped_expired": 0,
+      "dropped_retries": 0,
+      "rejected_new": 0
+     }
+    },
+    "gateway": {
+     "upstream_connected": true,
+     "downstream_connected": true,
+     "downstream_payload": 220,
+     "store": {
+      "items": 1,
+      "bytes": 9563,
+      "by_priority": {
+       "2": 1
+      },
+      "capacity_items": 256,
+      "capacity_bytes": 8388608,
+      "stored": 10,
+      "evicted": 0,
+      "rejected": 0,
+      "expired": 0,
+      "removed": 9,
+      "restored": 0
+     },
+     "reassembly": {
+      "fragments": 439,
+      "duplicates": 1,
+      "completed": 10,
+      "expired": 0,
+      "rejected": 0,
+      "evicted": 0,
+      "nacks": 15,
+      "partials": 0
+     },
+     "downstream_sender": {
+      "sent_packets": 482,
+      "sent_bytes": 116038,
+      "retransmitted": 44,
+      "acked": 9,
+      "dropped_overflow": 0,
+      "dropped_expired": 0,
+      "dropped_retries": 0,
+      "rejected_new": 0
+     },
+     "upstream_seq_gaps": 46,
+     "rx_packets": 439,
+     "rx_invalid": 0,
+     "rx_duplicate_seq": 0,
+     "units_stored": 10,
+     "units_rejected": 0,
+     "units_forwarded_acked": 9,
+     "telemetry_in": 0,
+     "invalid_reasons": {}
+    },
+    "receiver": {
+     "stats": {
+      "rx_packets": 432,
+      "rx_bytes": 104014,
+      "invalid": 0,
+      "dup_seq": 0,
+      "units": 9,
+      "unit_errors": 0,
+      "refine_rejected": 0,
+      "keyframe_requests": 0,
+      "telemetry": 0,
+      "invalid_reasons": {}
+     },
+     "reassembly": {
+      "fragments": 432,
+      "duplicates": 2,
+      "completed": 9,
+      "expired": 0,
+      "rejected": 0,
+      "evicted": 0,
+      "nacks": 12,
+      "partials": 1
+     },
+     "seq_gaps": 49,
+     "frames": 9,
+     "temporal": {
+      "keyframes": 0,
+      "deltas": 0,
+      "reference_errors": 0
+     }
+    }
+   },
+   "wall_time_s": 0.29
+  },
+  {
+   "id": "S05",
+   "title": "Duplicate packets arrive",
+   "classification": "SIMULATED",
+   "passed": true,
+   "checks": [
+    {
+     "check": "duplicates were injected",
+     "passed": true,
+     "info": null
+    },
+    {
+     "check": "duplicates detected at gateway",
+     "passed": true,
+     "info": 110
+    },
+    {
+     "check": "each frame delivered once and intact",
+     "passed": true,
+     "info": [
+      7,
+      0
+     ]
+    }
+   ],
+   "details": {
+    "sim_time_s": 8.0,
+    "classification": "SIMULATED",
+    "links": {
+     "cam->gw": {
+      "sent": 351,
+      "lost": 0,
+      "dup": 110,
+      "delivered": 461,
+      "bytes": 84649,
+      "dropped_down": 0
+     },
+     "gw->cam": {
+      "sent": 8,
+      "lost": 0,
+      "dup": 0,
+      "delivered": 8,
+      "bytes": 192,
+      "dropped_down": 0
+     },
+     "gw->lap": {
+      "sent": 335,
+      "lost": 0,
+      "dup": 108,
+      "delivered": 441,
+      "bytes": 80829,
+      "dropped_down": 0
+     },
+     "lap->gw": {
+      "sent": 7,
+      "lost": 0,
+      "dup": 0,
+      "delivered": 7,
+      "bytes": 168,
+      "dropped_down": 0
+     }
+    },
+    "camera": {
+     "captured": 8,
+     "dropped_captures": 0,
+     "sender": {
+      "sent_packets": 351,
+      "sent_bytes": 84649,
+      "retransmitted": 0,
+      "acked": 8,
+      "dropped_overflow": 0,
+      "dropped_expired": 0,
+      "dropped_retries": 0,
+      "rejected_new": 0
+     }
+    },
+    "gateway": {
+     "upstream_connected": true,
+     "downstream_connected": true,
+     "downstream_payload": 220,
+     "store": {
+      "items": 1,
+      "bytes": 9596,
+      "by_priority": {
+       "2": 1
+      },
+      "capacity_items": 256,
+      "capacity_bytes": 8388608,
+      "stored": 8,
+      "evicted": 0,
+      "rejected": 0,
+      "expired": 0,
+      "removed": 7,
+      "restored": 0
+     },
+     "reassembly": {
+      "fragments": 351,
+      "duplicates": 0,
+      "completed": 8,
+      "expired": 0,
+      "rejected": 0,
+      "evicted": 0,
+      "nacks": 0,
+      "partials": 0
+     },
+     "downstream_sender": {
+      "sent_packets": 335,
+      "sent_bytes": 80829,
+      "retransmitted": 0,
+      "acked": 7,
+      "dropped_overflow": 0,
+      "dropped_expired": 0,
+      "dropped_retries": 0,
+      "rejected_new": 0
+     },
+     "upstream_seq_gaps": 0,
+     "rx_packets": 461,
+     "rx_invalid": 0,
+     "rx_duplicate_seq": 110,
+     "units_stored": 8,
+     "units_rejected": 0,
+     "units_forwarded_acked": 7,
+     "telemetry_in": 0,
+     "invalid_reasons": {}
+    },
+    "receiver": {
+     "stats": {
+      "rx_packets": 441,
+      "rx_bytes": 106198,
+      "invalid": 0,
+      "dup_seq": 108,
+      "units": 7,
+      "unit_errors": 0,
+      "refine_rejected": 0,
+      "keyframe_requests": 0,
+      "telemetry": 0,
+      "invalid_reasons": {}
+     },
+     "reassembly": {
+      "fragments": 333,
+      "duplicates": 0,
+      "completed": 7,
+      "expired": 0,
+      "rejected": 0,
+      "evicted": 0,
+      "nacks": 0,
+      "partials": 1
+     },
+     "seq_gaps": 0,
+     "frames": 7,
+     "temporal": {
+      "keyframes": 0,
+      "deltas": 0,
+      "reference_errors": 0
+     }
+    }
+   },
+   "wall_time_s": 0.233
+  },
+  {
+   "id": "S06",
+   "title": "Laptop disconnects while Pi continues receiving",
+   "classification": "SIMULATED",
+   "passed": true,
+   "checks": [
+    {
+     "check": "no deliveries while laptop is down",
+     "passed": true,
+     "info": null
+    },
+    {
+     "check": "gateway kept receiving and ACKing camera",
+     "passed": true,
+     "info": 8
+    },
+    {
+     "check": "units buffered in store",
+     "passed": true,
+     "info": 9
+    }
+   ],
+   "details": {
+    "sim_time_s": 11.0,
+    "classification": "SIMULATED",
+    "links": {
+     "cam->gw": {
+      "sent": 482,
+      "lost": 0,
+      "dup": 0,
+      "delivered": 482,
+      "bytes": 116309,
+      "dropped_down": 0
+     },
+     "gw->cam": {
+      "sent": 11,
+      "lost": 0,
+      "dup": 0,
+      "delivered": 11,
+      "bytes": 264,
+      "dropped_down": 0
+     },
+     "gw->lap": {
+      "sent": 116,
+      "lost": 0,
+      "dup": 0,
+      "delivered": 115,
+      "bytes": 27979,
+      "dropped_down": 1
+     },
+     "lap->gw": {
+      "sent": 2,
+      "lost": 0,
+      "dup": 0,
+      "delivered": 2,
+      "bytes": 48,
+      "dropped_down": 0
+     }
+    },
+    "camera": {
+     "captured": 11,
+     "dropped_captures": 0,
+     "sender": {
+      "sent_packets": 482,
+      "sent_bytes": 116309,
+      "retransmitted": 0,
+      "acked": 11,
+      "dropped_overflow": 0,
+      "dropped_expired": 0,
+      "dropped_retries": 0,
+      "rejected_new": 0
+     }
+    },
+    "gateway": {
+     "upstream_connected": true,
+     "downstream_connected": false,
+     "downstream_payload": 220,
+     "store": {
+      "items": 9,
+      "bytes": 85706,
+      "by_priority": {
+       "2": 9
+      },
+      "capacity_items": 256,
+      "capacity_bytes": 8388608,
+      "stored": 11,
+      "evicted": 0,
+      "rejected": 0,
+      "expired": 0,
+      "removed": 2,
+      "restored": 0
+     },
+     "reassembly": {
+      "fragments": 482,
+      "duplicates": 0,
+      "completed": 11,
+      "expired": 0,
+      "rejected": 0,
+      "evicted": 0,
+      "nacks": 0,
+      "partials": 0
+     },
+     "downstream_sender": null,
+     "upstream_seq_gaps": 0,
+     "rx_packets": 482,
+     "rx_invalid": 0,
+     "rx_duplicate_seq": 0,
+     "units_stored": 11,
+     "units_rejected": 0,
+     "units_forwarded_acked": 2,
+     "telemetry_in": 0,
+     "invalid_reasons": {}
+    },
+    "receiver": {
+     "stats": {
+      "rx_packets": 115,
+      "rx_bytes": 27735,
+      "invalid": 0,
+      "dup_seq": 0,
+      "units": 2,
+      "unit_errors": 0,
+      "refine_rejected": 0,
+      "keyframe_requests": 0,
+      "telemetry": 0,
+      "invalid_reasons": {}
+     },
+     "reassembly": {
+      "fragments": 115,
+      "duplicates": 0,
+      "completed": 2,
+      "expired": 1,
+      "rejected": 0,
+      "evicted": 0,
+      "nacks": 5,
+      "partials": 0
+     },
+     "seq_gaps": 0,
+     "frames": 2,
+     "temporal": {
+      "keyframes": 0,
+      "deltas": 0,
+      "reference_errors": 0
+     }
+    }
+   },
+   "wall_time_s": 0.213
+  },
+  {
+   "id": "S07",
+   "title": "Laptop reconnects and receives buffered information",
+   "classification": "SIMULATED",
+   "passed": true,
+   "checks": [
+    {
+     "check": "buffer drained",
+     "passed": true,
+     "info": 0
+    },
+    {
+     "check": "all buffered units delivered",
+     "passed": true,
+     "info": [
+      9,
+      9
+     ]
+    },
+    {
+     "check": "same-priority units delivered oldest first",
+     "passed": true,
+     "info": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "check": "no corruption",
+     "passed": true,
+     "info": null
+    }
+   ],
+   "details": {
+    "sim_time_s": 26.0,
+    "classification": "SIMULATED",
+    "links": {
+     "cam->gw": {
+      "sent": 482,
+      "lost": 0,
+      "dup": 0,
+      "delivered": 482,
+      "bytes": 116309,
+      "dropped_down": 0
+     },
+     "gw->cam": {
+      "sent": 11,
+      "lost": 0,
+      "dup": 0,
+      "delivered": 11,
+      "bytes": 264,
+      "dropped_down": 0
+     },
+     "gw->lap": {
+      "sent": 510,
+      "lost": 0,
+      "dup": 0,
+      "delivered": 509,
+      "bytes": 123141,
+      "dropped_down": 1
+     },
+     "lap->gw": {
+      "sent": 11,
+      "lost": 0,
+      "dup": 0,
+      "delivered": 11,
+      "bytes": 264,
+      "dropped_down": 0
+     }
+    },
+    "camera": {
+     "captured": 11,
+     "dropped_captures": 0,
+     "sender": {
+      "sent_packets": 482,
+      "sent_bytes": 116309,
+      "retransmitted": 0,
+      "acked": 11,
+      "dropped_overflow": 0,
+      "dropped_expired": 0,
+      "dropped_retries": 0,
+      "rejected_new": 0
+     }
+    },
+    "gateway": {
+     "upstream_connected": true,
+     "downstream_connected": true,
+     "downstream_payload": 220,
+     "store": {
+      "items": 0,
+      "bytes": 0,
+      "by_priority": {},
+      "capacity_items": 256,
+      "capacity_bytes": 8388608,
+      "stored": 11,
+      "evicted": 0,
+      "rejected": 0,
+      "expired": 0,
+      "removed": 11,
+      "restored": 0
+     },
+     "reassembly": {
+      "fragments": 482,
+      "duplicates": 0,
+      "completed": 11,
+      "expired": 0,
+      "rejected": 0,
+      "evicted": 0,
+      "nacks": 0,
+      "partials": 0
+     },
+     "downstream_sender": {
+      "sent_packets": 394,
+      "sent_bytes": 95162,
+      "retransmitted": 0,
+      "acked": 9,
+      "dropped_overflow": 0,
+      "dropped_expired": 0,
+      "dropped_retries": 0,
+      "rejected_new": 0
+     },
+     "upstream_seq_gaps": 0,
+     "rx_packets": 482,
+     "rx_invalid": 0,
+     "rx_duplicate_seq": 0,
+     "units_stored": 11,
+     "units_rejected": 0,
+     "units_forwarded_acked": 11,
+     "telemetry_in": 0,
+     "invalid_reasons": {}
+    },
+    "receiver": {
+     "stats": {
+      "rx_packets": 509,
+      "rx_bytes": 122897,
+      "invalid": 0,
+      "dup_seq": 0,
+      "units": 11,
+      "unit_errors": 0,
+      "refine_rejected": 0,
+      "keyframe_requests": 0,
+      "telemetry": 0,
+      "invalid_reasons": {}
+     },
+     "reassembly": {
+      "fragments": 509,
+      "duplicates": 0,
+      "completed": 11,
+      "expired": 1,
+      "rejected": 0,
+      "evicted": 0,
+      "nacks": 5,
+      "partials": 0
+     },
+     "seq_gaps": 0,
+     "frames": 11,
+     "temporal": {
+      "keyframes": 0,
+      "deltas": 0,
+      "reference_errors": 0
+     }
+    }
+   },
+   "wall_time_s": 0.309
+  },
+  {
+   "id": "S08",
+   "title": "Refinement arrives after the base frame",
+   "classification": "SIMULATED",
+   "passed": true,
+   "checks": [
+    {
+     "check": "base delivered first as DETERMINISTIC_PARTIAL",
+     "passed": true,
+     "info": [
+      [
+       1,
+       "DETERMINISTIC_PARTIAL",
+       "awaiting_refinement"
+      ],
+      [
+       1,
+       "ORIGINAL_RECEIVED",
+       "complete"
+      ]
+     ]
+    },
+    {
+     "check": "refinement applied afterwards -> ORIGINAL_RECEIVED",
+     "passed": true,
+     "info": [
+      [
+       1,
+       "DETERMINISTIC_PARTIAL",
+       "awaiting_refinement"
+      ],
+      [
+       1,
+       "ORIGINAL_RECEIVED",
+       "complete"
+      ]
+     ]
+    },
+    {
+     "check": "exact reconstruction",
+     "passed": true,
+     "info": null
+    }
+   ],
+   "details": {
+    "events": [
+     [
+      1,
+      "DETERMINISTIC_PARTIAL",
+      "awaiting_refinement"
+     ],
+     [
+      2,
+      "DETERMINISTIC_PARTIAL",
+      "awaiting_refinement"
+     ],
+     [
+      1,
+      "ORIGINAL_RECEIVED",
+      "complete"
+     ],
+     [
+      3,
+      "DETERMINISTIC_PARTIAL",
+      "awaiting_refinement"
+     ],
+     [
+      4,
+      "DETERMINISTIC_PARTIAL",
+      "awaiting_refinement"
+     ],
+     [
+      2,
+      "ORIGINAL_RECEIVED",
+      "complete"
+     ],
+     [
+      5,
+      "DETERMINISTIC_PARTIAL",
+      "awaiting_refinement"
+     ]
+    ]
+   },
+   "wall_time_s": 0.503
+  },
+  {
+   "id": "S09",
+   "title": "Refinement arrives with the wrong frame ID",
+   "classification": "SIMULATED",
+   "passed": true,
+   "checks": [
+    {
+     "check": "mismatched refinement rejected",
+     "passed": true,
+     "info": {
+      "rx_packets": 120,
+      "rx_bytes": 26012,
+      "invalid": 2,
+      "dup_seq": 0,
+      "units": 5,
+      "unit_errors": 0,
+      "refine_rejected": 2,
+      "keyframe_requests": 0,
+      "telemetry": 0,
+      "invalid_reasons": {
+       "REFINE_FRAME_MISMATCH": 1,
+       "REFINE_BASE_CRC_MISMATCH": 1
+      }
+     }
+    },
+    {
+     "check": "frame 2 untouched (still partial)",
+     "passed": true,
+     "info": null
+    },
+    {
+     "check": "refinement for a different base (CRC) rejected",
+     "passed": true,
+     "info": null
+    },
+    {
+     "check": "frame 1 still partial",
+     "passed": true,
+     "info": null
+    },
+    {
+     "check": "correct refinement still accepted",
+     "passed": true,
+     "info": null
+    }
+   ],
+   "details": {
+    "rx_packets": 120,
+    "rx_bytes": 26012,
+    "invalid": 2,
+    "dup_seq": 0,
+    "units": 5,
+    "unit_errors": 0,
+    "refine_rejected": 2,
+    "keyframe_requests": 0,
+    "telemetry": 0,
+    "invalid_reasons": {
+     "REFINE_FRAME_MISMATCH": 1,
+     "REFINE_BASE_CRC_MISMATCH": 1
+    }
+   },
+   "wall_time_s": 0.024
+  },
+  {
+   "id": "S10",
+   "title": "A temporal reference frame is lost",
+   "classification": "SIMULATED",
+   "passed": true,
+   "checks": [
+    {
+     "check": "delta with missing reference not displayed",
+     "passed": true,
+     "info": null
+    },
+    {
+     "check": "keyframe requested",
+     "passed": true,
+     "info": null
+    },
+    {
+     "check": "recovered with new keyframe",
+     "passed": true,
+     "info": null
+    },
+    {
+     "check": "recovered frame matches encoder reconstruction (no drift)",
+     "passed": true,
+     "info": 50.655626844859725
+    },
+    {
+     "check": "camera received relayed keyframe request",
+     "passed": true,
+     "info": [
+      [
+       "keyframe_request",
+       5
+      ],
+      [
+       "keyframe_request",
+       7
+      ]
+     ]
+    },
+    {
+     "check": "stream decodes again after recovery",
+     "passed": true,
+     "info": "complete"
+    }
+   ],
+   "details": {
+    "rx": {
+     "rx_packets": 290,
+     "rx_bytes": 64374,
+     "invalid": 0,
+     "dup_seq": 0,
+     "units": 5,
+     "unit_errors": 0,
+     "refine_rejected": 0,
+     "keyframe_requests": 1,
+     "telemetry": 0,
+     "invalid_reasons": {}
+    }
+   },
+   "wall_time_s": 0.48
+  },
+  {
+   "id": "S11",
+   "title": "BLE throughput drops below the input bitrate",
+   "classification": "SIMULATED",
+   "passed": true,
+   "checks": [
+    {
+     "check": "camera skipped captures (adaptive frame rate)",
+     "passed": true,
+     "info": 70
+    },
+    {
+     "check": "camera queue bounded",
+     "passed": true,
+     "info": 5
+    },
+    {
+     "check": "frames still delivered",
+     "passed": true,
+     "info": 5
+    }
+   ],
+   "details": {
+    "sim_time_s": 20.0,
+    "classification": "SIMULATED",
+    "links": {
+     "cam->gw": {
+      "sent": 247,
+      "lost": 0,
+      "dup": 0,
+      "delivered": 246,
+      "bytes": 59625,
+      "dropped_down": 0
+     },
+     "gw->cam": {
+      "sent": 5,
+      "lost": 0,
+      "dup": 0,
+      "delivered": 5,
+      "bytes": 120,
+      "dropped_down": 0
+     },
+     "gw->lap": {
+      "sent": 219,
+      "lost": 0,
+      "dup": 0,
+      "delivered": 219,
+      "bytes": 52793,
+      "dropped_down": 0
+     },
+     "lap->gw": {
+      "sent": 5,
+      "lost": 0,
+      "dup": 0,
+      "delivered": 5,
+      "bytes": 120,
+      "dropped_down": 0
+     }
+    },
+    "camera": {
+     "captured": 10,
+     "dropped_captures": 70,
+     "sender": {
+      "sent_packets": 247,
+      "sent_bytes": 59625,
+      "retransmitted": 0,
+      "acked": 5,
+      "dropped_overflow": 0,
+      "dropped_expired": 0,
+      "dropped_retries": 0,
+      "rejected_new": 0
+     }
+    },
+    "gateway": {
+     "upstream_connected": true,
+     "downstream_connected": true,
+     "downstream_payload": 220,
+     "store": {
+      "items": 0,
+      "bytes": 0,
+      "by_priority": {},
+      "capacity_items": 256,
+      "capacity_bytes": 8388608,
+      "stored": 5,
+      "evicted": 0,
+      "rejected": 0,
+      "expired": 0,
+      "removed": 5,
+      "restored": 0
+     },
+     "reassembly": {
+      "fragments": 246,
+      "duplicates": 0,
+      "completed": 5,
+      "expired": 0,
+      "rejected": 0,
+      "evicted": 0,
+      "nacks": 0,
+      "partials": 1
+     },
+     "downstream_sender": {
+      "sent_packets": 219,
+      "sent_bytes": 52793,
+      "retransmitted": 0,
+      "acked": 5,
+      "dropped_overflow": 0,
+      "dropped_expired": 0,
+      "dropped_retries": 0,
+      "rejected_new": 0
+     },
+     "upstream_seq_gaps": 0,
+     "rx_packets": 246,
+     "rx_invalid": 0,
+     "rx_duplicate_seq": 0,
+     "units_stored": 5,
+     "units_rejected": 0,
+     "units_forwarded_acked": 5,
+     "telemetry_in": 0,
+     "invalid_reasons": {}
+    },
+    "receiver": {
+     "stats": {
+      "rx_packets": 219,
+      "rx_bytes": 52793,
+      "invalid": 0,
+      "dup_seq": 0,
+      "units": 5,
+      "unit_errors": 0,
+      "refine_rejected": 0,
+      "keyframe_requests": 0,
+      "telemetry": 0,
+      "invalid_reasons": {}
+     },
+     "reassembly": {
+      "fragments": 219,
+      "duplicates": 0,
+      "completed": 5,
+      "expired": 0,
+      "rejected": 0,
+      "evicted": 0,
+      "nacks": 0,
+      "partials": 0
+     },
+     "seq_gaps": 0,
+     "frames": 5,
+     "temporal": {
+      "keyframes": 0,
+      "deltas": 0,
+      "reference_errors": 0
+     }
+    }
+   },
+   "wall_time_s": 0.187
+  },
+  {
+   "id": "S12",
+   "title": "Gateway queue reaches its configured limit",
+   "classification": "SIMULATED",
+   "passed": true,
+   "checks": [
+    {
+     "check": "store never exceeds limit",
+     "passed": true,
+     "info": 5
+    },
+    {
+     "check": "overflow handled by eviction",
+     "passed": true,
+     "info": {
+      "stored": 16,
+      "evicted": 11,
+      "rejected": 0,
+      "expired": 0,
+      "removed": 0,
+      "restored": 0
+     }
+    },
+    {
+     "check": "oldest evicted first; most recent 5 retained",
+     "passed": true,
+     "info": [
+      [
+       12,
+       13,
+       14,
+       15,
+       16
+      ],
+      [
+       12,
+       13,
+       14,
+       15,
+       16
+      ]
+     ]
+    },
+    {
+     "check": "critical item never evicted by low-priority flood",
+     "passed": true,
+     "info": null
+    }
+   ],
+   "details": {
+    "items": 5,
+    "bytes": 48076,
+    "by_priority": {
+     "2": 5
+    },
+    "capacity_items": 5,
+    "capacity_bytes": 10000000,
+    "stored": 16,
+    "evicted": 11,
+    "rejected": 0,
+    "expired": 0,
+    "removed": 0,
+    "restored": 0
+   },
+   "wall_time_s": 0.293
+  },
+  {
+   "id": "S13",
+   "title": "System restarts after a simulated crash",
+   "classification": "SIMULATED",
+   "passed": true,
+   "checks": [
+    {
+     "check": "buffered units restored from disk",
+     "passed": true,
+     "info": 6
+    },
+    {
+     "check": "restored units delivered after restart",
+     "passed": true,
+     "info": [
+      6,
+      6
+     ]
+    },
+    {
+     "check": "store empty after delivery",
+     "passed": true,
+     "info": null
+    }
+   ],
+   "details": {
+    "restored": 6
+   },
+   "wall_time_s": 0.276
+  },
+  {
+   "id": "S14",
+   "title": "Decoder receives incomplete visual information",
+   "classification": "SIMULATED",
+   "passed": true,
+   "checks": [
+    {
+     "check": "truncated latent decodes deterministically",
+     "passed": true,
+     "info": null
+    },
+    {
+     "check": "incomplete latents yield lower fidelity",
+     "passed": true,
+     "info": [
+      32.072626327298515,
+      36.094731539560705
+     ]
+    },
+    {
+     "check": "learned decode labelled DETERMINISTIC_RECONSTRUCTION, never ORIGINAL",
+     "passed": true,
+     "info": null
+    },
+    {
+     "check": "MSB-only frame labelled DETERMINISTIC_PARTIAL",
+     "passed": true,
+     "info": null
+    },
+    {
+     "check": "receiver without model refuses latent unit",
+     "passed": true,
+     "info": {
+      "NO_LATENT_MODEL": 1
+     }
+    }
+   ],
+   "details": {
+    "psnr_full_k32": 36.094731539560705,
+    "psnr_k8_only": 32.072626327298515,
+    "note": "learned LINEAR (PCA) decoder; no neural decoder implemented"
+   },
+   "wall_time_s": 0.062
+  },
+  {
+   "id": "S15",
+   "title": "Arduino telemetry arrives during image transmission",
+   "classification": "SIMULATED",
+   "passed": true,
+   "checks": [
+    {
+     "check": "all telemetry delivered",
+     "passed": true,
+     "info": [
+      80,
+      80
+     ]
+    },
+    {
+     "check": "images delivered concurrently",
+     "passed": true,
+     "info": 10
+    },
+    {
+     "check": "telemetry not reported as position",
+     "passed": true,
+     "info": null
+    }
+   ],
+   "details": {
+    "sim_time_s": 11.022,
+    "classification": "SIMULATED",
+    "links": {
+     "cam->gw": {
+      "sent": 484,
+      "lost": 0,
+      "dup": 0,
+      "delivered": 482,
+      "bytes": 116797,
+      "dropped_down": 0
+     },
+     "gw->cam": {
+      "sent": 11,
+      "lost": 0,
+      "dup": 0,
+      "delivered": 11,
+      "bytes": 264,
+      "dropped_down": 0
+     },
+     "gw->lap": {
+      "sent": 547,
+      "lost": 0,
+      "dup": 0,
+      "delivered": 546,
+      "bytes": 116646,
+      "dropped_down": 0
+     },
+     "lap->gw": {
+      "sent": 90,
+      "lost": 0,
+      "dup": 0,
+      "delivered": 90,
+      "bytes": 2160,
+      "dropped_down": 0
+     }
+    },
+    "camera": {
+     "captured": 12,
+     "dropped_captures": 0,
+     "sender": {
+      "sent_packets": 484,
+      "sent_bytes": 116797,
+      "retransmitted": 0,
+      "acked": 11,
+      "dropped_overflow": 0,
+      "dropped_expired": 0,
+      "dropped_retries": 0,
+      "rejected_new": 0
+     }
+    },
+    "gateway": {
+     "upstream_connected": true,
+     "downstream_connected": true,
+     "downstream_payload": 220,
+     "store": {
+      "items": 1,
+      "bytes": 9523,
+      "by_priority": {
+       "2": 1
+      },
+      "capacity_items": 256,
+      "capacity_bytes": 8388608,
+      "stored": 91,
+      "evicted": 0,
+      "rejected": 0,
+      "expired": 0,
+      "removed": 90,
+      "restored": 0
+     },
+     "reassembly": {
+      "fragments": 482,
+      "duplicates": 0,
+      "completed": 11,
+      "expired": 0,
+      "rejected": 0,
+      "evicted": 0,
+      "nacks": 0,
+      "partials": 0
+     },
+     "downstream_sender": {
+      "sent_packets": 547,
+      "sent_bytes": 116646,
+      "retransmitted": 0,
+      "acked": 90,
+      "dropped_overflow": 0,
+      "dropped_expired": 0,
+      "dropped_retries": 0,
+      "rejected_new": 0
+     },
+     "upstream_seq_gaps": 0,
+     "rx_packets": 482,
+     "rx_invalid": 0,
+     "rx_duplicate_seq": 0,
+     "units_stored": 11,
+     "units_rejected": 0,
+     "units_forwarded_acked": 90,
+     "telemetry_in": 80,
+     "invalid_reasons": {}
+    },
+    "receiver": {
+     "stats": {
+      "rx_packets": 546,
+      "rx_bytes": 116402,
+      "invalid": 0,
+      "dup_seq": 0,
+      "units": 10,
+      "unit_errors": 0,
+      "refine_rejected": 0,
+      "keyframe_requests": 0,
+      "telemetry": 80,
+      "invalid_reasons": {}
+     },
+     "reassembly": {
+      "fragments": 466,
+      "duplicates": 0,
+      "completed": 10,
+      "expired": 0,
+      "rejected": 0,
+      "evicted": 0,
+      "nacks": 0,
+      "partials": 1
+     },
+     "seq_gaps": 0,
+     "frames": 10,
+     "temporal": {
+      "keyframes": 0,
+      "deltas": 0,
+      "reference_errors": 0
+     }
+    }
+   },
+   "wall_time_s": 0.339
+  },
+  {
+   "id": "S16",
+   "title": "ESP32-CAM disconnects and reconnects",
+   "classification": "SIMULATED",
+   "passed": true,
+   "checks": [
+    {
+     "check": "transfer resumes after reconnect",
+     "passed": true,
+     "info": 7
+    },
+    {
+     "check": "no corrupted frames",
+     "passed": true,
+     "info": 0
+    },
+    {
+     "check": "reboot gets a new session id; frames from both sessions kept apart",
+     "passed": true,
+     "info": "{125, 126}"
+    }
+   ],
+   "details": {
+    "sim_time_s": 20.3,
+    "classification": "SIMULATED",
+    "links": {
+     "cam->gw": {
+      "sent": 525,
+      "lost": 0,
+      "dup": 0,
+      "delivered": 522,
+      "bytes": 126814,
+      "dropped_down": 2
+     },
+     "gw->cam": {
+      "sent": 16,
+      "lost": 0,
+      "dup": 0,
+      "delivered": 16,
+      "bytes": 734,
+      "dropped_down": 0
+     },
+     "gw->lap": {
+      "sent": 447,
+      "lost": 0,
+      "dup": 0,
+      "delivered": 445,
+      "bytes": 107931,
+      "dropped_down": 0
+     },
+     "lap->gw": {
+      "sent": 10,
+      "lost": 0,
+      "dup": 0,
+      "delivered": 10,
+      "bytes": 240,
+      "dropped_down": 0
+     }
+    },
+    "camera": {
+     "captured": 21,
+     "dropped_captures": 0,
+     "sender": {
+      "sent_packets": 136,
+      "sent_bytes": 32893,
+      "retransmitted": 0,
+      "acked": 3,
+      "dropped_overflow": 0,
+      "dropped_expired": 0,
+      "dropped_retries": 0,
+      "rejected_new": 0
+     }
+    },
+    "gateway": {
+     "upstream_connected": true,
+     "downstream_connected": true,
+     "downstream_payload": 220,
+     "store": {
+      "items": 1,
+      "bytes": 9531,
+      "by_priority": {
+       "2": 1
+      },
+      "capacity_items": 256,
+      "capacity_bytes": 8388608,
+      "stored": 11,
+      "evicted": 0,
+      "rejected": 0,
+      "expired": 0,
+      "removed": 10,
+      "restored": 0
+     },
+     "reassembly": {
+      "fragments": 522,
+      "duplicates": 0,
+      "completed": 11,
+      "expired": 2,
+      "rejected": 0,
+      "evicted": 0,
+      "nacks": 10,
+      "partials": 1
+     },
+     "downstream_sender": {
+      "sent_packets": 447,
+      "sent_bytes": 107931,
+      "retransmitted": 0,
+      "acked": 10,
+      "dropped_overflow": 0,
+      "dropped_expired": 0,
+      "dropped_retries": 0,
+      "rejected_new": 0
+     },
+     "upstream_seq_gaps": 0,
+     "rx_packets": 522,
+     "rx_invalid": 0,
+     "rx_duplicate_seq": 0,
+     "units_stored": 11,
+     "units_rejected": 0,
+     "units_forwarded_acked": 10,
+     "telemetry_in": 0,
+     "invalid_reasons": {}
+    },
+    "receiver": {
+     "stats": {
+      "rx_packets": 445,
+      "rx_bytes": 107443,
+      "invalid": 0,
+      "dup_seq": 0,
+      "units": 10,
+      "unit_errors": 0,
+      "refine_rejected": 0,
+      "keyframe_requests": 0,
+      "telemetry": 0,
+      "invalid_reasons": {}
+     },
+     "reassembly": {
+      "fragments": 445,
+      "duplicates": 0,
+      "completed": 10,
+      "expired": 0,
+      "rejected": 0,
+      "evicted": 0,
+      "nacks": 0,
+      "partials": 1
+     },
+     "seq_gaps": 0,
+     "frames": 10,
+     "temporal": {
+      "keyframes": 0,
+      "deltas": 0,
+      "reference_errors": 0
+     }
+    }
+   },
+   "wall_time_s": 0.369
+  },
+  {
+   "id": "S17",
+   "title": "A malformed packet is received",
+   "classification": "SIMULATED",
+   "passed": true,
+   "checks": [
+    {
+     "check": "gateway rejected malformed packets",
+     "passed": true,
+     "info": {
+      "BAD_MAGIC": 46,
+      "TOO_SHORT": 4,
+      "BAD_CRC": 1,
+      "PAYLOAD_TOO_LARGE": 1
+     }
+    },
+    {
+     "check": "receiver rejected malformed packets",
+     "passed": true,
+     "info": null
+    },
+    {
+     "check": "normal traffic unaffected",
+     "passed": true,
+     "info": [
+      5,
+      0
+     ]
+    }
+   ],
+   "details": {
+    "gateway_invalid": {
+     "BAD_MAGIC": 46,
+     "TOO_SHORT": 4,
+     "BAD_CRC": 1,
+     "PAYLOAD_TOO_LARGE": 1
+    },
+    "receiver_invalid": {
+     "BAD_MAGIC": 47,
+     "TOO_SHORT": 3
+    }
+   },
+   "wall_time_s": 0.155
+  },
+  {
+   "id": "S18",
+   "title": "An invalid protocol version is received",
+   "classification": "SIMULATED",
+   "passed": true,
+   "checks": [
+    {
+     "check": "gateway reports BAD_VERSION",
+     "passed": true,
+     "info": null
+    },
+    {
+     "check": "receiver reports BAD_VERSION",
+     "passed": true,
+     "info": null
+    },
+    {
+     "check": "nothing reassembled",
+     "passed": true,
+     "info": null
+    }
+   ],
+   "details": {},
+   "wall_time_s": 0.0
+  },
+  {
+   "id": "S19",
+   "title": "A frame expires before completion",
+   "classification": "SIMULATED",
+   "passed": true,
+   "checks": [
+    {
+     "check": "partial existed",
+     "passed": true,
+     "info": null
+    },
+    {
+     "check": "partial expired and was discarded",
+     "passed": true,
+     "info": null
+    },
+    {
+     "check": "nothing incomplete forwarded",
+     "passed": true,
+     "info": null
+    },
+    {
+     "check": "undelivered buffered unit expires per TTL",
+     "passed": true,
+     "info": null
+    }
+   ],
+   "details": {
+    "events": [
+     {
+      "t": 1700000002.118,
+      "event": "partial_expired",
+      "key": [
+       16,
+       136,
+       0,
+       1,
+       0
+      ]
+     }
+    ]
+   },
+   "wall_time_s": 0.013
+  },
+  {
+   "id": "S20",
+   "title": "Receiver recovers after a corrupted keyframe",
+   "classification": "SIMULATED",
+   "passed": true,
+   "checks": [
+    {
+     "check": "corrupted keyframe rejected by unit CRC",
+     "passed": true,
+     "info": null
+    },
+    {
+     "check": "corrupted keyframe not ACKed (sender will retransmit)",
+     "passed": true,
+     "info": null
+    },
+    {
+     "check": "dependent delta not displayed",
+     "passed": true,
+     "info": null
+    },
+    {
+     "check": "recovered after fresh keyframe",
+     "passed": true,
+     "info": null
+    }
+   ],
+   "details": {
+    "rx_packets": 236,
+    "rx_bytes": 52398,
+    "invalid": 1,
+    "dup_seq": 0,
+    "units": 3,
+    "unit_errors": 1,
+    "refine_rejected": 0,
+    "keyframe_requests": 1,
+    "telemetry": 0,
+    "invalid_reasons": {
+     "UNIT_BAD_CRC": 1
+    }
+   },
+   "wall_time_s": 0.068
+  }
+ ]
+}

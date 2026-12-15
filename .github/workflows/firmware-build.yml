@@ -1,0 +1,22 @@
+name: firmware-build
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - {dir: deploy/esp32_cam, env: esp32cam_aithinker}
+          - {dir: deploy/arduino_uno, env: uno}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/cache@v4
+        with: {path: ~/.platformio, key: "pio-${{ matrix.env }}-${{ hashFiles(format('{0}/platformio.ini', matrix.dir)) }}"}
+      - run: python -m pip install platformio
+      - name: build (BUILD ONLY - not a hardware test)
+        working-directory: ${{ matrix.dir }}
+        run: |
+          if [ -f tools/gen_config.py ]; then python tools/gen_config.py; fi
+          pio run -e ${{ matrix.env }}

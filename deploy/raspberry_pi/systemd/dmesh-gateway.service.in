@@ -1,0 +1,19 @@
+# Installed by ./install.sh --systemd ; @DIR@ and @USER@ are substituted.
+[Unit]
+Description=DisasterMesh BLE store-and-forward gateway
+After=bluetooth.service
+Requires=bluetooth.service
+
+[Service]
+Type=simple
+User=@USER@
+WorkingDirectory=@DIR@
+ExecStart=@DIR@/.venv/bin/python -m dmesh_gateway run --config @DIR@/config.yaml
+Environment=PYTHONPATH=@DIR@/src
+Restart=always
+RestartSec=3
+# Bluetooth D-Bus access is granted via the 'bluetooth' group (install.sh adds the user).
+SupplementaryGroups=bluetooth dialout
+
+[Install]
+WantedBy=multi-user.target

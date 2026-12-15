@@ -1,0 +1,17 @@
+name: protocol-tests
+on: [push, pull_request]
+jobs:
+  protocol:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python -m pip install -r requirements-dev.txt
+      - name: generated constants and vectors are current
+        run: |
+          python tools/protocol_validator/gen_constants.py --check
+          python tools/protocol_validator/gen_vectors.py --check
+          python scripts/sync_shared.py --check
+      - name: C harness (gcc, ASan+UBSan) and Python vs shared vectors, firmware host tests
+        run: python -m pytest -q -rs tests/cross_language tests/regression deploy/arduino_uno/tests

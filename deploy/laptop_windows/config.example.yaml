@@ -1,0 +1,39 @@
+# DisasterMesh laptop receiver configuration. configure.ps1 copies this to config.yaml.
+mode: ble                 # ble = connect to the Raspberry Pi gateway over BLE; sim = SIMULATED source
+ble:
+  gateway_address: ""     # optional: pin the gateway's BLE address
+  adapter: ""             # leave empty on Windows
+  scan_timeout_s: 10
+  reconnect_backoff_s: [1, 2, 5, 10]
+  status_poll_s: 5        # read gateway buffer/health characteristic
+receiver:
+  max_frames: 300
+  refine_wait_s: 30       # after this, an MSB-only frame is marked "refinement_missing"
+  latent_model: ""        # .npz from research/experiments (only needed for MVE latent units)
+storage:
+  dir: data               # every received unit is stored byte-exact for audit
+  save_frames: true
+vision:
+  enabled: true
+  backend: auto           # auto | hog | yolo | none
+  yolo_weights: ""        # path to a YOLO .pt file you downloaded (see models/README.md)
+  device: auto            # auto | cpu | cuda
+  min_confidence: 0.0
+  upscale: 2              # HOG needs ~64x128 px people; 320x240 frames are upscaled
+qwen:
+  enabled: true           # optional; everything works without Ollama
+  host: http://127.0.0.1:11434
+  model: ""               # empty = first installed model whose name contains "qwen"
+  timeout_s: 60
+  allow_remote_host: false
+api:
+  host: 127.0.0.1         # loopback only - dashboard has no authentication
+  port: 8765
+logging:
+  dir: logs
+  level: INFO
+sim:
+  fps: 1.0
+  camera_mode: jpeg       # jpeg | bitplane | temporal
+  link_bytes_per_s: 20000 # SIMULATED link rate, not a measurement
+  loss: 0.02
